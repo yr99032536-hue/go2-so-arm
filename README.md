@@ -10,6 +10,7 @@ Isaac Sim에서 Go2 보행 정책을 유지하면서 실제 SO-Arm 리더 암의
 - `soarm_nbv/safety.py`: 관절 제한 및 단위 변환 유틸리티
 - `soarm_nbv/start_teleop.sh`: 리더 암 텔레오퍼레이션 실행 스크립트
 - `docs/teleoperation-notes.md`: 적용 내용과 원인 분석 기록
+- `docs/locomotion-checkpoints-model-7000-and-a-10999.md`: 평지 보행 기준점 Model 7000과 standing 안정성 실패 기준선 Model A 10999의 학습 조건·해시·검증 기록
 
 ## 실행
 
