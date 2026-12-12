@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="372" viewBox="0 0 960 372" role="img"><title>실물 리더 암과 Go2 보행 제어 결합</title>
+<rect x="0" y="0" width="960" height="372" rx="20" fill="#101E30" stroke="none" stroke-width="1.5"/>
+<rect x="32" y="28" width="8" height="24" rx="3" fill="#60E4CE" stroke="none" stroke-width="1.5"/>
+<text x="56" y="48" fill="#F6FAFF" text-anchor="start" font-size="22" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">서로 다른 두 제어 입력을 한 로봇에 적용</text>
+<text x="928" y="47" fill="#B9CCDF" text-anchor="end" font-size="17" font-family="Consolas,monospace" font-weight="500">TELEOP   /   ISAAC SIM</text>
+<path d="M32 72 H928" stroke="#425C75" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="32" y="106" width="230" height="82" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="147.0" y="142.0" fill="#FFCE7F" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">실물 리더 암</text>
+<text x="147.0" y="171.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">LeRobot</text>
+<rect x="321" y="106" width="263" height="82" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="452.5" y="142.0" fill="#FFCE7F" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">ZMQ 브리지</text>
+<text x="452.5" y="171.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">팔과 그리퍼 목표 6개</text>
+<rect x="32" y="242" width="230" height="82" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="147.0" y="278.0" fill="#86BDFF" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">로봇 상태·명령</text>
+<text x="147.0" y="307.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">관측값 247개</text>
+<rect x="321" y="242" width="263" height="82" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="452.5" y="278.0" fill="#86BDFF" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">Go2 보행 정책</text>
+<text x="452.5" y="307.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">다리 관절 목표 12개</text>
+<path d="M262 147 L314 147" stroke="#FFCE7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M304.0 153.0 L314 147 L304.0 141.0" stroke="#FFCE7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584 147 L647 147" stroke="#FFCE7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M637.0 153.0 L647 147 L637.0 141.0" stroke="#FFCE7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M262 283 L314 283" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M304.0 289.0 L314 283 L304.0 277.0" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584 283 L647 283" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M637.0 289.0 L647 283 L637.0 277.0" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="654" y="106" width="274" height="218" rx="15" fill="#143F48" stroke="#347C80" stroke-width="1.5"/>
+<text x="791" y="157" fill="#FFCE7F" text-anchor="middle" font-size="24" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">SO-Arm</text>
+<path d="M679 181 H903" stroke="#347C80" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="791" y="222" fill="#60E4CE" text-anchor="middle" font-size="26" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">Isaac Sim</text>
+<path d="M679 248 H903" stroke="#347C80" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="791" y="291" fill="#86BDFF" text-anchor="middle" font-size="24" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">Go2</text>
+</svg>

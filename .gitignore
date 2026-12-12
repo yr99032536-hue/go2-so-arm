@@ -12,3 +12,5 @@ outputs/
 *.usda
 *.usdc
 *.mp4
+/checkpoints/
+/assets/urdf/
