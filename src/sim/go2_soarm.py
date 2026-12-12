@@ -44,8 +44,8 @@ parser.add_argument('--leader_fps', type=float, default=30.0)
 parser.add_argument('--leader_alpha', type=float, default=0.35)
 parser.add_argument('--leader_sim_alpha', type=float, default=1.0, help='Isaac-side smoothing alpha for leader teleop actions.')
 parser.add_argument('--leader_action_log_every', type=int, default=20, help='Print every N received leader actions. 0 disables per-action logs.')
-parser.add_argument('--leader_script', default='/home/iy/Isaac/Robotics/robot_models/soarm_nbv/leader_teleop_bridge.py')
-parser.add_argument('--leader_python', default='/home/iy/miniconda3/envs/lerobot/bin/python')
+parser.add_argument('--leader_script', default=str(ROBOT_MODELS_ROOT / 'soarm_nbv' / 'leader_teleop_bridge.py'))
+parser.add_argument('--leader_python', default=os.environ.get('LEROBOT_PYTHON', str(Path.home() / 'miniconda3/envs/lerobot/bin/python')))
 parser.add_argument('--leader_log', default='/tmp/soarm_leader_teleop.log')
 parser.add_argument('--runtime_offset_json', default='/tmp/soarm_runtime_offset.json')
 AppLauncher.add_app_launcher_args(parser)
@@ -68,7 +68,10 @@ from soarm_nbv.safety import ActionSmoother, clamp_joint_targets_deg, deg_to_rad
 from soarm_nbv.zmq_bridge import ActionSubscriber, ZmqEndpointConfig
 
 
-GO2_POLICY_PATH = "/home/iy/Isaac/IsaacLab/logs/rsl_rl/unitree_go2_rough/2026-04-28_13-45-45/exported/policy.pt"
+GO2_POLICY_PATH = os.environ.get(
+    "GO2_POLICY_PATH",
+    "/home/iy/Isaac/IsaacLab/logs/rsl_rl/unitree_go2_rough/2026-04-28_13-45-45/exported/policy.pt",
+)
 GO2_LEG_JOINT_ORDER = [
     "FL_hip_joint",
     "FR_hip_joint",
@@ -238,7 +241,7 @@ class NBVv4SceneCfg(InteractiveSceneCfg):
     robot = ArticulationCfg(
         prim_path="{ENV_REGEX_NS}/Robot",
         spawn=sim_utils.UrdfFileCfg(
-            asset_path="/home/iy/robot_models/assets/urdf/go2_with_so_arm.urdf",
+            asset_path=os.environ.get("GO2_SOARM_URDF", "/home/iy/robot_models/assets/urdf/go2_with_so_arm.urdf"),
             make_instanceable=False,
             fix_base=False,
             joint_drive=sim_utils.UrdfConverterCfg.JointDriveCfg(
@@ -393,7 +396,7 @@ def start_leader_subprocess(args_ns) -> None:
     rc = _leader_proc.poll()
     if rc is not None:
         print(f">>> [leader_auto] WARNING: leader_bridge exited early (code={rc}). Check: tail -50 {args_ns.leader_log}")
-        print(f">>> [leader_auto] If calibration missing: run calibrate_leader.sh first.")
+        print(f">>> [leader_auto] Check the saved LeRobot calibration for --leader_id.")
         _leader_proc = None
 
 

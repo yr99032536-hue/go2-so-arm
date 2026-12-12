@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -19,8 +20,8 @@ from soarm_nbv.safety import ActionSmoother, SOARM_JOINT_ORDER, clamp_joint_targ
 from soarm_nbv.zmq_bridge import ActionPublisher, SoArmAction, ZmqEndpointConfig
 
 
-LEROBOT_SRC = Path("/home/iy/Isaac/lerobot/src")
-if str(LEROBOT_SRC) not in sys.path:
+LEROBOT_SRC = Path(os.environ.get("LEROBOT_SRC", "/home/iy/Isaac/lerobot/src")).expanduser()
+if LEROBOT_SRC.is_dir() and str(LEROBOT_SRC) not in sys.path:
     sys.path.insert(0, str(LEROBOT_SRC))
 
 from lerobot.teleoperators.so_leader import SO100Leader, SO101Leader  # noqa: E402
