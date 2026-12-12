@@ -19,6 +19,17 @@ Isaac Sim에서 Go2 보행 정책을 유지하면서 실제 SO-Arm 리더 암의
 - 리더 암 환경에는 LeRobot의 `so_leader` 모듈, NumPy, pyzmq가 필요합니다. 소스 체크아웃을 사용한다면 `LEROBOT_SRC`에 해당 프로젝트의 `src` 경로를 지정할 수 있습니다.
 - 보행 정책은 관측값 247개를 받는 Go2 rough 환경의 TorchScript 모델을 사용합니다.
 
+## 로컬 파일 위치
+
+기본 위치는 저장소 루트를 기준으로 합니다. 다른 곳에 파일을 보관한다면 환경변수에 절대 경로를 지정하세요. 실행 시 URDF와 정책 파일이 없으면 시뮬레이터를 시작하기 전에 누락된 경로를 표시합니다.
+
+| 항목 | 기본 위치 | 환경변수 |
+|---|---|---|
+| 로봇 모델 | `assets/urdf/go2_with_so_arm.urdf` | `GO2_SOARM_URDF` |
+| 보행 모델 | `checkpoints/go2_rough/policy.pt` | `GO2_POLICY_PATH` |
+| 리더 암 Python | `~/miniconda3/envs/lerobot/bin/python` | `LEROBOT_PYTHON` |
+| 선택적 LeRobot 소스 | `lerobot/src` 또는 설치된 패키지 | `LEROBOT_SRC` |
+
 ## 시뮬레이션과 리더 암 함께 실행하기
 
 저장소 루트에서 아래 예시 경로를 실제 파일 위치로 바꿉니다. `--leader_id`는 저장된 보정 ID와 일치해야 합니다.

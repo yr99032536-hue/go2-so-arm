@@ -20,7 +20,7 @@ from soarm_nbv.safety import ActionSmoother, SOARM_JOINT_ORDER, clamp_joint_targ
 from soarm_nbv.zmq_bridge import ActionPublisher, SoArmAction, ZmqEndpointConfig
 
 
-LEROBOT_SRC = Path(os.environ.get("LEROBOT_SRC", "/home/iy/Isaac/lerobot/src")).expanduser()
+LEROBOT_SRC = Path(os.environ.get("LEROBOT_SRC", ROBOT_MODELS_ROOT / "lerobot/src")).expanduser()
 if LEROBOT_SRC.is_dir() and str(LEROBOT_SRC) not in sys.path:
     sys.path.insert(0, str(LEROBOT_SRC))
 
