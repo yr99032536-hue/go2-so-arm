@@ -32,7 +32,7 @@
 |---|---|---|
 | 로봇 모델 | `assets/urdf/go2_with_so_arm.urdf` | `GO2_SOARM_URDF` |
 | 보행 모델 | `checkpoints/go2_rough/policy.pt` | `GO2_POLICY_PATH` |
-| 리더 암 Python | `~/miniconda3/envs/lerobot/bin/python` | `LEROBOT_PYTHON` |
+| 리더 암 Python | `~/miniconda3/envs/lerobot/bin/python`이 없으면 현재 Python | `LEROBOT_PYTHON` |
 | 선택적 LeRobot 소스 | `lerobot/src` 또는 설치된 패키지 | `LEROBOT_SRC` |
 
 ## 시뮬레이션과 리더 암 함께 실행하기
