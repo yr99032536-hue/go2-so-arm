@@ -7,9 +7,9 @@
 
 ## 서랍 손잡이에 접근하는 장면
 
-[![서랍에 다가가는 Go2와 SO-Arm의 동작을 외부와 손목·전방 카메라에서 동시에 본 장면](docs/media/go2-drawer.webp)](https://github.com/yr99032536-hue/go2-so-arm/raw/refs/heads/main/docs/media/go2-drawer.mp4)
+[![서랍에 다가가는 Go2와 SO-Arm의 동작을 외부와 손목·전방 카메라에서 동시에 본 장면](docs/media/go2-drawer.webp)](https://www.youtube.com/watch?v=bWUnrUJJQKc)
 
-**[시연 영상 내려받기 · MP4, 26초](https://github.com/yr99032536-hue/go2-so-arm/raw/refs/heads/main/docs/media/go2-drawer.mp4)**
+**[YouTube에서 보기 · 26초](https://www.youtube.com/watch?v=bWUnrUJJQKc)** · [사람이 조종한 시연 · 0:19](https://www.youtube.com/watch?v=bWUnrUJJQKc&t=19s) · [MP4 내려받기](https://github.com/yr99032536-hue/go2-so-arm/raw/refs/heads/main/docs/media/go2-drawer.mp4)
 
 왼쪽에서 Go2가 몸을 옮기고 팔을 뻗을 때, 오른쪽 위 손목 카메라에서 집게와 손잡이 사이의 거리가 어떻게 달라지는지 보세요. 오른쪽 아래는 몸체에 달린 전방 카메라입니다.
 
