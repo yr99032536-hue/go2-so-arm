@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import shutil
 import numpy as np
 import torch
 import zmq
@@ -37,7 +38,7 @@ parser.add_argument(
     help="Apply received GR00T actions to SO-Arm joint targets. Without this, observations are published only.",
 )
 parser.add_argument('--leader_auto', action='store_true', help='Auto-start leader_teleop_bridge.py as background subprocess (teleoperation).')
-parser.add_argument('--leader_port_dev', default='/dev/ttyACM0', help='Serial port of the physical SO leader arm.')
+parser.add_argument('--leader_port_dev', default=os.environ.get("LEADER_PORT_DEV", "/dev/ttyACM0"), help='Serial port of the physical SO leader arm.')
 parser.add_argument('--leader_type', default='so101_leader', choices=('so100_leader', 'so101_leader'))
 parser.add_argument('--leader_id', default='teleop_leader_v1', help='Calibration id (MUST match a file in calibration/teleoperators/so_leader/).')
 parser.add_argument('--leader_fps', type=float, default=30.0)
@@ -45,13 +46,24 @@ parser.add_argument('--leader_alpha', type=float, default=0.35)
 parser.add_argument('--leader_sim_alpha', type=float, default=1.0, help='Isaac-side smoothing alpha for leader teleop actions.')
 parser.add_argument('--leader_action_log_every', type=int, default=20, help='Print every N received leader actions. 0 disables per-action logs.')
 parser.add_argument('--leader_script', default=str(ROBOT_MODELS_ROOT / 'soarm_nbv' / 'leader_teleop_bridge.py'))
-parser.add_argument('--leader_python', default=os.environ.get('LEROBOT_PYTHON', str(Path.home() / 'miniconda3/envs/lerobot/bin/python')))
+legacy_python = Path.home() / "miniconda3/envs/lerobot/bin/python"
+default_python = str(legacy_python) if os.access(legacy_python, os.X_OK) else sys.executable
+parser.add_argument('--leader_python', default=os.environ.get('LEROBOT_PYTHON') or default_python)
 parser.add_argument('--leader_log', default='/tmp/soarm_leader_teleop.log')
 parser.add_argument('--runtime_offset_json', default='/tmp/soarm_runtime_offset.json')
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 if args_cli.leader_auto:
     args_cli.gr00t_apply_actions = True
+    args_cli.leader_python = os.path.expanduser(args_cli.leader_python)
+    if not shutil.which(args_cli.leader_python):
+        parser.error("Set LEROBOT_PYTHON to the Python executable with LeRobot installed.")
+    args_cli.leader_script = str(Path(args_cli.leader_script).expanduser().resolve())
+    if not Path(args_cli.leader_script).is_file():
+        parser.error(f"Missing leader script: {args_cli.leader_script}")
+    log_path = Path(args_cli.leader_log).expanduser()
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    args_cli.leader_log = str(log_path)
 GO2_POLICY_PATH = str(Path(os.environ.get(
     "GO2_POLICY_PATH", ROBOT_MODELS_ROOT / "checkpoints/go2_rough/policy.pt"
 )).expanduser().resolve())
@@ -123,7 +135,8 @@ def export_stage(path: str) -> None:
 
     import omni.usd
 
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    path = str(Path(path).expanduser().resolve())
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     stage = omni.usd.get_context().get_stage()
     stage.GetRootLayer().Export(path)
     print(f">>> Stage exported: {path}")
